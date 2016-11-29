@@ -75,11 +75,9 @@ implementations provided by the persistent base class.
   isn't important.  The main idea is that they **release references to
   the object's state**.
 
-  The default implementation simply clears the instance
-  dictionary [#recent-change-clears-slots]_.
-
-  The default implementation doesn't clear slots. This was likely an
-  oversight.
+  The default implementation simply clears the instance dictionary.
+  It also clears slots unless ``__new__`` has been overridden. See
+  below.
 
   BTW, **it would be really nice to have an API that does nothing but
   release state** and to define _p_deactivate and _p_invalidate to use that. :)
@@ -134,9 +132,8 @@ We might choose in the future to make the use of intrinsic data more
 explicit. Doing this with deprecations and such would be a lot of
 work.  It's unclear if it would be worth the effort.
 
-.. [#recent-change-clears-slots] A recent change changed the default
-   implementation to clear slots, but that change caused problems
-   which makes the change likely to be reverted.
+For now, we've decided to clear slots when a data is deactivated only
+if it doesn't override ``__new__``.
 
 .. [#because-C] This was generally because these were ported from C
    and slots behaved similarly to C struct members in many ways.
